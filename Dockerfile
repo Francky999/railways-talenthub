@@ -36,11 +36,9 @@ RUN apt-get update -qq && \
 # Install application gems
 COPY Gemfile Gemfile.lock ./
 
-# Install the correct Bundler version (2.6.5)
-RUN gem install bundler -v 2.6.5
-
-# Install gems
-RUN bundle install && \
+# Install the correct Bundler version (2.6.5) and use it
+RUN gem install bundler -v 2.6.5 && \
+    bundle _2.6.5_ install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git
 
 # Precompile bootsnap for gemfile
