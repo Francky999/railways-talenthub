@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: <%= ENV['POSTGRES_PASSWORD'] %> # Utilisation de la variable d'environnement
+  host: <%= ENV['POSTGRES_HOST'] || 'localhost' %> # Ajouter l'hôte PostgreSQL, ici localhost
+
+development:
+  <<: *default
+  database: employes_development
+
+test:
+  <<: *default
+  database: employes_test
+
+production:
+  adapter: postgresql
+  url: <%= ENV['DATABASE_URL'] %>

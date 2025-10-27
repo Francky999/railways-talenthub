@@ -1,0 +1,158 @@
+<% content_for :styles do %>
+
+    /* Styles spécifiques à la page d'accueil */
+      div.conten:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url(<%= asset_path("couch.jpg") %>);
+      z-index: -1;
+      background-size: cover;
+      background-position: center center;
+      filter: brightness(0.6);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    div.conten {;
+      padding: 0;
+      position: relative;
+      width: 100vw;
+    }
+
+     .ok:link {
+      text-decoration: none;
+      font-weight: bold; 
+    }
+    .ok:hover {
+      color:#00008B
+      transition: 1s ease-in;
+    }
+
+     body{
+      background-color:#F5F5F5;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+  .inp {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 2px solid pink;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      width: 300px;
+      height: 35px;
+      font-size: 18px;
+      font-weight: bold;
+        }
+
+      .inp:focus {
+      background-color: rgba(255, 255, 255, 0.25); /* légère variation au focus */
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3); /* un petit effet de lumière douce */
+      outline: none;
+      color: #FFFAFA;
+        }
+      
+      input.inp:-webkit-autofill {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  transition: background-color 5000s ease-in-out 0s; /* hack pour éviter le flash blanc */
+}
+
+input.inp:-webkit-autofill:focus {
+  background-color: rgba(255, 255, 255, 0.25) !important;
+}
+    
+      label{
+      color: #FFFAFA;
+      font-weight: bolder;
+      font-family: "Kavoon", serif;
+      text-shadow: 4px 4px 10px black;
+
+      }
+
+<% end %>
+
+<% content_for :title, "Editer mon profil" %>
+<div class="conten d-flex flex-column align-items-center justify-center mt-3 " style="height: 85vh;font-size: 18px">
+
+
+<h2 class="text-center" style="font-size: 48px; font-weight: bolder;font-family:diploma;color:#0096FF;margin-top: 20px">Editer mon profil</h2>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+
+
+  <div class="field">
+    <%= f.label :email, class:"form-label fw-bold" %><br />
+    <%= f.email_field :email, autofocus: true, autocomplete: "email", class:"form-control w-100 inp" %>
+  </div>
+
+  <% if resource.errors[:email].any? %>
+    <div style="font-size: 12px; color: red;font-style: italic;margin-top: 1px;font-weight: bold">
+      <%= resource.errors.full_messages_for(:email).join(", ") %>
+    </div>
+  <% end %>
+  
+
+  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :Nouveau_mot_de_passe, class:"form-label fw-bold" %> <i class="text-white fs-6">(Laisser vide si vous ne voulez pas changer)</i>
+    <%= f.password_field :password, autocomplete: "new-password", class:"form-control w-100 inp" %>
+    <% if @minimum_password_length %>
+      <em class="text-white fs-6">(<%= @minimum_password_length %> caractèreres minimum)</em>
+    <% end %>
+  </div>
+
+  <% if resource.errors[:password].any? %>
+    <div style="font-size: 12px; color: red;font-style: italic;margin-top: 1px;font-weight: bold">
+      <%= resource.errors.full_messages_for(:password).join(", ") %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :Confirmation_du_mot_de_passe, class:"form-label fw-bold" %><br />
+    <%= f.password_field :Confirmation_du_mot_de_passe, autocomplete: "new-password", class:"form-control w-100 inp" %>
+  </div>
+
+  <% if resource.errors[:password_confirmation].any? %>
+    <div style="font-size: 12px; color: red;font-style: italic;margin-top: 1px;font-weight: bold">
+      <%= resource.errors.full_messages_for(:password_confirmation).join(", ") %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :"Mot_de_passe_actuel", class:"form-label fw-bold" %> <i class="text-white fs-6">(Votre mot de passe actuel pour confirmer la modification)</i>
+    <%= f.password_field :"Mot_de_passe_actuel", autocomplete: "current-password", class:"form-control w-100 inp" %>
+  </div>
+
+  <% if resource.errors[:current_password].any? %>
+    <div style="font-size: 12px; color: red;font-style: italic;margin-top: 1px;font-weight: bold">
+      <%= resource.errors.full_messages_for(:current_password).join(", ") %>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit "Editer", class:"btn btn-primary fw-bold mt-2" %>
+  </div>
+<% end %>
+
+<div class="container d-flex align-items-center flex-column justify-content-center text-center mt-1 p-1 mb-1" style="border: 3px groove white;width: 50%;">
+<h3 style="font-size: 30px; font-weight: bolder;font-family:diploma;color:white">Supprimer mon compte</h3>
+
+<div style="margin-top: -10px;color:white">Pas satisfait? <%= button_to "Supprimer mon compte", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete, class: "btn btn-danger" %></div>
+
+
+</div >
+<%= link_to :retour, :back, class: "ok"  %>
+
+</div>

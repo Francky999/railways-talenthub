@@ -1,0 +1,84 @@
+<% content_for :styles do %>
+    /* Styles spécifiques à la page d'accueil */
+      div.conten:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background-image:url("<%= asset_path('pont.jpg') %>");
+      z-index: -1;
+      background-size: cover;
+      background-position: center center;
+      filter: brightness(0.6);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    div.conten {;
+      padding: 0;
+      position: relative;
+      width: 100vw;
+    }
+
+     a:link {
+      text-decoration: none;
+      font-weight: bold; 
+    }
+    a:hover {
+      color:#00008B
+      transition: 1s ease-in;
+    }
+
+     body{
+      background-color:#F5F5F5
+    }
+
+<% end %>
+
+
+
+<% content_for :title, "Modifier mon mot de passe" %>
+
+
+
+<div class="conten  d-flex flex-column align-items-center justify-center mt-5 " style="height: 70vh">
+<h2 class="text-center" style="font-size: 50px; font-weight: bolder;font-family:diploma;color:#dc3545">Changer votre mot de passe</h2>
+<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+  <%= f.hidden_field :reset_password_token %>
+
+  <div class="field" style="line-height: 10px;">
+    <%= f.label :password, "Nouveau mot de passe",class:"form-label fw-bold text-white" %><br />
+    <% if @minimum_password_length %>
+      <em style="color:white;font-size: 12px">(<%= @minimum_password_length %> caractères minimum)</em><br />
+    <% end %>
+    <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class:"form-control w-100 mt-2" %>
+  </div>
+  <% if resource.errors[:password].any? %>
+    <div style="font-size: 10px; color: red;font-style: italic;margin-top:0;font-weight: bold">
+      <%= resource.errors.full_messages_for(:password).join(", ") %>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :password_confirmation, "Confirmer le nouveau mot de passe", class:"form-label fw-bold text-white" %><br />
+    <%= f.password_field :password_confirmation, autocomplete: "new-password", class:"form-control w-100" %>
+  </div>
+  <% if resource.errors[:password_confirmation].any? %>
+    <div style="font-size: 10px; color: red;font-style: italic;margin-top:0;font-weight: bold">
+      <%= resource.errors.full_messages_for(:password_confirmation).join(", ") %>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit "Changer mon mot de passe", class:"btn btn-primary w-100 fw-bold mt-2" %>
+  </div>
+<% end %>
+
+<%= render "devise/shared/links" %>
+
+
+</div>

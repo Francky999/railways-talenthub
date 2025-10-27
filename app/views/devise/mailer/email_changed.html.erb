@@ -1,0 +1,13 @@
+<p>Bonjour <%= @email %>,</p>
+
+<% if @resource.try(:unconfirmed_email?) %>
+  <p>Nous vous informons que votre adresse e-mail est en cours de modification et sera bientôt changée en : <strong><%= @resource.unconfirmed_email %></strong>.</p>
+  <p>Pour valider ce changement, veuillez vérifier votre nouvelle adresse e-mail et confirmer la modification.</p>
+<% else %>
+  <p>Votre adresse e-mail a bien été modifiée et est désormais : <strong><%= @resource.email %></strong>.</p>
+<% end %>
+
+<p>Si vous n'êtes pas à l'origine de cette modification, veuillez contacter immédiatement notre support.</p>
+
+<p>Pour toute question, n'hésitez pas à nous contacter à <a href="mailto:support@hrtalenthub.blog">support@hrtalenthub.blog</a></p>
+<p> L'équipe de support HR Talent HUB &copy; <%= Time.now.year %></p>

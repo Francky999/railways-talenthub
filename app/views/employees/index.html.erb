@@ -1,0 +1,71 @@
+<% content_for :styles do %>
+
+.noir{
+  background-color: black;
+  opacity: 0.5;
+  border:none;}
+
+.fe:before{
+  content:"";
+  display:block;
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background-image:url(<%= asset_path("tab.jpg") %>);
+  z-index:-1;
+  background-size:cover;
+
+  
+}
+
+    body {
+      margin: 0;
+      padding: 0;
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+<% end%>
+
+<% content_for :title, "Personnel de l'entreprise" %>
+<div class="fe">
+<h2 class="text-center mt-5 mb-3" style="font-size: 50px; font-weight: bolder;font-family:diploma;color:#0096FF;">Liste des employés</h2>
+
+    <table class="table table-striped table-dark" style="width:75%;margin-left:auto;margin-right:auto;margin-top:10px">
+    <thead>
+    <tr>
+      <th scope="col">Nom</th>
+      <th scope="col">Prenoms</th>
+      <th scope="col">Poste</th>
+      <th scope="col">Salaire</th>
+      <th scope="col">Ancienneté</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @employees.each do |employee|%>
+    <tr>
+      <td><%= employee.nom %></td>
+      <td><%= employee.prenom %></td>
+      <td><%= employee.poste %></td>
+      <td><%= employee.salaire %></td>
+      <td style="display: flex;align-items: center;justify-content: space-between;"><div style="text-align: center;width: 50%"><%= employee.anciennete %></div> <div style="display: flex;align-items: center;column-gap: 10px;font-size: 20px"> <a href=<%= employee_path(employee.id) %>><i class="bi bi-info-circle" ></i></a> <%= link_to edit_path(employee.id), class: "text-decoration-none" do %>✏️<% end %> <%= button_to supprimer_path(employee.id),
+              method: :delete,
+              onclick: "return confirm('Êtes-vous sûr de vouloir supprimer cet employé ?')",
+              class: "noir" do %>
+      <i class="bi bi-trash" style="color: #FF0000;"></i>
+      <% end %>
+        </div>
+      </td>
+    </tr>
+  <% end %>
+    </tbody>
+    </table>
+    
+
+  <div style="display: flex;align-items: center;justify-content: center"><%= paginate @employees %></div>
+  
+</div>

@@ -1,0 +1,71 @@
+<% content_for :styles do %>
+
+    /* Styles spécifiques à la page d'accueil */
+      div.conten:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background-image:url(<%= asset_path("pont.jpg") %>); 
+      z-index: -1;
+      background-size: cover;
+      background-position: center center;
+      filter: brightness(0.6);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    div.conten {;
+      padding: 0;
+      position: relative;
+      width: 100vw;
+    }
+
+     a:link {
+      text-decoration: none;
+      font-weight: bold; 
+    }
+    a:hover {
+      color:#00008B
+      transition: 1s ease-in;
+    }
+
+     body{
+      background-color:#F5F5F5
+    }
+
+<% end %>
+
+
+<% content_for :title, "Mot de passe oublié?" %>
+<div class="conten  d-flex flex-column align-items-center justify-center mt-5 " style="height: 70vh">
+
+<h2 class="text-center" style="font-size: 50px; font-weight: bolder;font-family:diploma;color:#dc3545">Mot de passe oublié?</h2>
+
+<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+ 
+  <div class="field">
+    <%= f.label :email, class:"form-label fw-bold text-white" %>
+    <%= f.email_field :email, autofocus: true, autocomplete: "email",class:"form-control w-100 mb-2" %>
+  </div>
+
+  <% if resource.errors[:email].any? %>
+    <div style="font-size: 10px; color: red;font-style: italic;margin-top:0;font-weight: bold">
+      <%= resource.errors.full_messages_for(:email).join(", ") %>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= f.submit "Réinitialiser mon mot de passe", class:"btn btn-success w-100 fw-bold " %>
+  </div>
+<% end %>
+
+  <%= link_to "Log in", new_session_path(resource_name),class:"btn btn-primary  mt-2" %>
+
+  <%= link_to "Sign up", new_registration_path(resource_name),class:"btn btn-info mt-2" %>
+
+</div>

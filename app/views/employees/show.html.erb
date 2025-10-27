@@ -1,0 +1,91 @@
+    <% content_for :styles do %>
+
+    body:before {
+      content: "";
+      position:fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      right: 0;
+      bottom: 0;
+      background-image: url(<%= asset_path("pic2.jpg") %>);
+      z-index: -1;
+      background-size: cover;
+      background-position: center center;
+      filter: brightness(0.6);
+      background-attachement: fixed;
+      background-repeat: no-repeat
+    }
+
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding:0
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      position: relative;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+    
+    .contenu {
+
+      margin: 0 auto;
+      text-align: center;
+      
+    }
+
+    .cont{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+<% end %>
+
+<% content_for :title, "Informations sur #{@employee.prenom}  #{@employee.nom}" %>
+<div class="container cont">
+	<div class="row" style="display:flex;align-items:center;justify-content:center">
+		<div class="col-lg-3 col-sm-6"  >
+
+            <div class="card hovercard contenu" style="padding:20px;width:300px;display:flex;align-items:center;justify-content:center;border-radius:15px;background-color:#ffa494">
+               
+                <div class="avatar" style="display:flex;align-items:center;justify-content:center;flex-direction:column">
+                    <img alt="" src="https://wallpapers.com/images/hd/generic-person-icon-profile-ulmsmhnz0kqafcqn-2.jpg" width="30%">
+                </div>
+                <div class="info" style="display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center">
+                    <div class="title">
+                        <h1><%= @employee.prenom + " " + @employee.nom %></h1>
+                    </div>
+                    <div class="desc"><%= @employee.poste %></div>
+                    <div class="desc"><%= "Expérience : #{@employee.anciennete}" %> <%= @employee.anciennete>1 ? "ans" : "an"%></div>
+                    <div class="desc"><%= "Salaire : #{@employee.salaire}$" %></div>
+                </div>
+                <div class="bottom" style="display:flex;align-items:center;column-gap:3px">
+                    <a class="btn btn-primary btn-twitter btn-sm" href="https://linkedin.com/">
+                        <i class="fa-brands fa-linkedin"></i>
+                    </a>
+                    <a class="btn btn-danger btn-sm" rel="publisher"
+                       href="https://plus.google.com/">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                    <a class="btn btn-primary btn-sm" rel="publisher"
+                       href="https://www.facebook.com" style="background-color:#1877F2">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    <a class="btn btn-sm" rel="publisher" href="https://twitter.com" style="background-color:black;color:white">
+                        <i class="fa-brands fa-x-twitter"></i>
+
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+	</div>
+</div>

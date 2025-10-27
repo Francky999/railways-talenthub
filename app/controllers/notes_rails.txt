@@ -1,0 +1,194 @@
+#Pour voir toutes les routes
+
+    rails routes
+
+
+#Pour créer un lien link vers une route(helper)
+
+    link_to "Nouvelle note", new_note_path, class: "btn btn-primary"
+    Nouvelle note:le nom du lien qui est affiché
+    new_note_path:la route vers laquelle le lien pointe, exemple: about_path
+
+
+#Nommer une route pour usage ultérieur
+
+    get "about-us" => "pages#about", as: :about
+
+
+
+#Génerer un modele employees (nom, prenom, poste, salaire, anciennete)
+
+    rails g model Employee nom:string prenom:string poste:string salaire:integer anciennete:integer
+
+#Créée un nouvel employé
+
+    @employee = Employee.create({nom: "Doe", prenom: "John", poste: "CEO", salaire: 5000, anciennete: 10})
+    @employee.save
+    @employee2 = Employee.create({nom: "Doe", prenom: "Yann", poste: "CTO", salaire: 6000, anciennete: 10})
+
+#Trouver les employées dont le salaire est supérieur à 5000
+
+    @employees = Employee.where("salaire > ?", 5000)
+
+#Obtenir le nombre d'employées qui gagnent plus de 5000
+    Employee.where("salaire < ?",5000).count
+
+#Rechercher selon un critère particulier avec find_by
+
+    @employee = Employee.find_by(prenom: "John")
+
+#Retourner que le nom et prenom des employées
+
+    @employees = Employee.all.select(:nom, :prenom)
+
+#Inclure des partials Footer et Header par exemple
+
+    <%= render "shared/header" %>
+    <%= render "shared/footer" %>
+
+#Redirection vers une autre page
+
+    redirect_to accueil_path
+
+#Lire les messages d'erreur sur un record
+
+    @employee.errors.full_messages
+
+#Valider les données avec des conditions unique, not null, etc.
+
+    validate :nom, uniqueness: true, presence: true
+
+
+#Créer automatiquement toutes les routes par defaut
+
+    resources :employees
+
+
+#Routes prefixes
+    products_path  --> /products
+    products_url  --> http://localhost:3000/products
+    products_path(1)  --> /products/1
+    products_url(1)  --> http://localhost:3000/products/1
+
+
+# Devise
+
+    rails g devise:install
+
+    rails g devise user pour créer un user model
+
+if is_signed_in?
+    -Signout  on ajoute method: :delete pour detruire la session
+    -edit profile --> formulaire de modification du profile
+else
+    -Signup --> formulaire d'inscription
+    -Signin --> formulaire de connexion
+
+#Association avec devise
+
+    belongs_to :user
+    has_many :employees
+
+#Créer la clé étrangère
+
+    rails g migration add_user_id_to_employees user_id:integer:index
+
+#before_action pour restreindre l'accès aux actions
+
+    before_action :authenticate_user! except: [:index, :show] il ne peut que voir la page index et la page show sans se connecter
+
+#Reload la console Ruby
+
+    reload!
+
+#Consulter les messages d'erreurs
+
+    @employee.errors.full_messages
+
+
+#Créer des callbacks avant l'enregistrement
+
+    before_create :message
+
+    def message
+        puts "Je suis avant l'enregistrement"
+    end
+    # Ce message s'affichera avant l'enregistrement de l'employé
+
+
+#migration
+permet de modifier la structure de la base de données(ajouter,modifier,supprimer colonnes) et pour persister les
+dans la base de données on utilise rails db:migrate et rails db:rollback pour supprimer la derniere migration
+A noter pour qu'une suppression de colonne soit reversible, il faut ajouter le type de la colonne avant la suppression
+sinon il ne sera pas possible de revenir en arriere
+
+--> ajouter colonne: rails g migration add_column_to_employees column_name:datatype (add_column)
+--> modifier colonne: rails g migration rename_column_to_employees (rename_column)
+--> supprimer colonne: rails g migration remove_column_to_employees  (remove_column)
+-->creer table: rails g migration create_table_employees (create_table)
+
+--> changer le type d'une colonne: rails g migration change_column_to_employees  (change_column)
+    Deux methodes pour gérer la reversibilité de la migration:
+
+    reversible do |dir|
+        dir.up do
+            change_column :employees, :column_name, :datatype
+        end
+        dir.down do
+            change_column :employees, :column_name, :datatype
+        end
+    end
+
+    methode 2
+     def up do
+        change_column :employees, :column_name, :datatype
+    end
+    def down do
+        change_column :employees, :column_name, :datatype
+    end
+
+
+# rollback et migrate à des timestamps spécifiques
+
+    rails db:migrate:up TIMESTAMP=20210330100000000000
+
+    rails db:migrate:down TIMESTAMP=20210330100000000000
+
+
+#has_and_belongs_to_many (relation many to many)
+
+#has_many : through
+
+
+# Nester des routes par exemple prefix "admin"
+
+    namespace :admin do
+        resources :employees
+    end 
+    il genere les routes relatives suivantes :
+    admin_employees_path --> /admin/employees
+    admin_employees_path(:id) --> /admin/employees/:id
+
+ou
+
+resources :publishers do
+  resources :magazines do
+    resources :photos
+  end
+end
+
+on aura par exemple
+    /publishers/:publisher_id/magazines/:magazine_id/photos/:id
+    /publishers/1/magazines/2/photos/3
+
+
+   
+Si on ne veut que le prefix dans la route on spécifie le module avec scope
+
+    scope module: :admin do
+        resources :employees
+    end
+         ou
+    
+    resources :employees, module: "admin"
+

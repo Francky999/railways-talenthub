@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "My Blog" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Aclonica&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Diplomata&family=Lobster&family=Quicksand:wght@300..700&family=Rubik+Burned&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+ 
+    
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+
+    <link rel="icon" href="/paper-rocket.png" type="image/png">
+    <link rel="icon" href="/paper-rocket.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/paper-rocket.png">
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true  %>
+
+    <style>
+    .dropdown-menu {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dropdown-item {
+    color: #333;
+    transition: background 0.3s ease-in-out, color 0.3s;
+   
+}
+
+.dropdown-item:hover {
+    background-color: deepskyblue;
+    color: white;
+}
+
+.hei{
+    font-family: "Anton", sans-serif;
+    font-size: 1.7rem;
+    font-weight: bolder !important;
+    color:black;
+}
+
+.flash {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+margin-top: 80px;
+padding: 1rem;
+z-index: 999;
+background-color: #f0f0f0;
+border-bottom: 1px solid #ccc;
+box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+}
+
+.flash.notice {
+background-color: #d1fae5;
+color: #065f46;
+}
+
+.flash.alert {
+background-color: #fee2e2;
+color: #991b1b;
+}
+
+@media (min-width: 992px) {
+  nav.navbar {
+    height: 80px;
+  }
+  
+}
+
+ @media (max-width: 991.98px) {
+    .navbar-nav .nav-link.hei {
+      font-size: 1rem !important;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .navbar-collapse {
+      padding-bottom: 1rem;
+    }
+  }
+
+
+
+ @media (max-width: 991.98px) {
+    .navbar-collapse {
+      padding-bottom: 1rem;
+    }
+
+
+    .navbar-brand {
+  margin-top: 15px;
+}
+
+
+    .navbar-nav .nav-link.hei {
+      font-size: 1rem !important;
+      padding: 0.75rem 1rem;
+      display: block;
+      width: 100%;
+      text-align: center;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .connecter .btn {
+      display: block;
+      width: 100%;
+      margin-bottom: 0.5rem;
+      
+    }
+
+    .dropdown-menu-end {
+      min-width: 100% !important;
+    }
+
+  .smooth-fade {
+  transition: all 0.4s ease;
+  transform: scaleY(0);
+  transform-origin: top;
+  opacity: 0;
+}
+
+.smooth-fade.show {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.collapse:not(.show) {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: height 0.30s ease, opacity 0.30s ease;
+}
+
+.collapse.show {
+  height: auto;
+  opacity: 1;
+  transition: height 0.30s ease, opacity 0.30s ease;
+}
+
+
+.connecter .btn {
+  border-radius: 10px;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.connecter .btn.btn-primary:hover,
+  .connecter .btn.btn-primary:focus {
+    background-color: #3a52b5; /* bleu un peu plus foncé */
+    color: #fff;
+    box-shadow: 0 0 8px rgba(58, 82, 181, 0.7);
+    transform: scale(1.05);
+  }
+
+  /* Bouton S'inscrire (btn-info) */
+  .connecter .btn.btn-info:hover,
+  .connecter .btn.btn-info:focus {
+    background-color: #28a4c9; /* bleu cyan plus foncé */
+    color: #fff;
+    box-shadow: 0 0 8px rgba(40, 164, 201, 0.7);
+    transform: scale(1.05);
+  }
+
+  /* Pour que l’effet reste smooth */
+  .connecter .btn {
+    will-change: transform, box-shadow;
+  }
+
+  }
+
+  @media (min-width: 992px) {
+  .connecter .btn {
+    width: auto;
+    margin-bottom: 0;
+    margin-right: 0.5rem;
+  }
+}
+
+
+@media (min-width:769px) and (max-width:991px){
+  div.social{
+    text-align:center !important;
+  }
+}
+
+     <%= yield :styles %> 
+    </style>
+  </head>
+
+  <body>
+<main>
+
+<nav class="navbar navbar-expand-lg navbar-light mb-1 w-100 mx-auto p-0" style="background-color:#CCCCFF;">
+  <div class="container-fluid">
+    <!-- Branding -->
+    <a class="navbar-brand d-flex align-items-center p-2" href="/" style="font-family:'Quicksand'; font-size:30px; font-weight:bolder; color:#5407a2; border:5px solid black; height:100%; background-color:black; border-bottom-right-radius: 15px;border-top-left-radius: 15px">
+      HR Talent HUB
+    </a>
+
+    <!-- Toggle button for small screens -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navigation links -->
+    <div class="collapse navbar-collapse smooth-fade" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <%= link_to 'Accueil', accueil_path, class: "nav-link hei" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Ajouter un employé', formulaire_path, class: "nav-link hei" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to 'Gestion', gestion_path, class: "nav-link hei" %>
+        </li>
+      </ul>
+
+      <!-- Authentification -->
+      <% if !user_signed_in? %>
+        <div class="connecter d-flex flex-lg-row flex-column align-items-stretch align-items-lg-center">
+          <%= link_to 'Se connecter', new_user_session_path, class: "btn btn-primary fw-bolder me-2" %>
+          <%= link_to "S'inscrire", new_user_registration_path, class: "btn btn-info fw-bolder" %>
+        </div>
+      <% else %>
+  <!-- Desktop -->
+  <ul class="navbar-nav d-none d-lg-flex">
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <span style="background-color: deepskyblue; padding: 8px; border-radius: 50%; color: white; font-weight: bold; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px;">
+          <%= current_user.email[0].upcase %>
+        </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+        <li><%= link_to "Editer profil", edit_user_registration_path, class: "dropdown-item" %></li>
+        <li><%= button_to "Déconnexion", destroy_user_session_path, method: :delete, class: "dropdown-item" %></li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- Mobile -->
+  <div class="connecter d-lg-none d-flex flex-column align-items-stretch align-items-lg-center">
+    <%= link_to "Editer profil", edit_user_registration_path, class: "btn btn-primary fw-bolder me-2" %>
+    <%= button_to "Déconnexion", destroy_user_session_path, method: :delete, class: "btn btn-danger fw-bolder" %>
+  </div>
+<% end %>
+
+    </div>
+  </div>
+</nav>
+
+
+   <% if flash %>
+    <% flash.each do |type, message| %>
+    <% css_class = type == "success" ? "alert-success" : "alert-danger"  %>
+    <div class= "flash alert <%= css_class %> alert-dismissible fade show" role="alert"> <%= message %> <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+    <% end %>
+    <% end %>
+      <%= yield %>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
+    
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<p>Bonjour <%= @resource.email %>,</p>
+
+<p>Votre compte HR Talent HUB a été temporairement verrouillé après plusieurs tentatives de connexion échouées.</p>
+
+<p>Pour le déverrouiller, cliquez sur le bouton ci-dessous :</p>
+
+<p>
+  <a href="<%= unlock_url(@resource, unlock_token: @token) %>" 
+     style="background-color: #004aad; color: #ffffff; padding: 10px 5px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+     Déverrouiller mon compte
+  </a>
+</p>
+
+<p>Si vous n’avez pas demandé cette action, vous pouvez ignorer cet email en toute sécurité.</p>
+
+<p style="margin-top: 30px;">Cordialement,</p>
+<p> L'équipe de support HR Talent HUB &copy; <%= Time.now.year %></p>
+
