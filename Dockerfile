@@ -19,9 +19,6 @@ RUN apt-get update -qq && \
     apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-# Update Bundler to latest version
-RUN gem update --system && gem install bundler
-
 # Set production environment
 ENV RAILS_ENV="production" \
     BUNDLE_DEPLOYMENT="1" \
@@ -40,10 +37,14 @@ RUN apt-get update -qq && \
 COPY Gemfile Gemfile.lock ./
 
 # Install the correct Bundler version (2.6.5)
-RUN gem install bundler -v 2.6.5 && \
-    bundle install && \
-    rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
-    bundle exec bootsnap precompile --gemfile
+RUN gem install bundler -v 2.6.5
+
+# Install gems
+RUN bundle install && \
+    rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git
+
+# Precompile bootsnap for gemfile
+RUN bundle exec bootsnap precompile --gemfile
 
 # Copy application code
 COPY . .
